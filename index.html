@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Escape Room - Pirandello</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background-color: #eef2f7;
+}
+
+.box {
+  background: white;
+  padding: 20px;
+  margin: 40px auto;
+  width: 65%;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+button {
+  padding: 10px 20px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+input {
+  padding: 8px;
+  width: 60%;
+}
+
+.hint {
+  color: #0077cc;
+  font-style: italic;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box" id="livello1">
+<h2>🔐 Sblocca Pirandello</h2>
+<p>Rispondi correttamente per avanzare.</p>
+
+<h3>1️⃣ Dove nacque Pirandello?</h3>
+<input id="r1">
+<br>
+<button onclick="check1()">Invia</button>
+<p id="m1"></p>
+<p id="h1" class="hint"></p>
+</div>
+
+<div class="box" id="livello2" style="display:none;">
+<h3>2️⃣ Raccolta di novelle?</h3>
+<input id="r2">
+<br>
+<button onclick="check2()">Invia</button>
+<p id="m2"></p>
+<p id="h2" class="hint"></p>
+</div>
+
+<div class="box" id="livello3" style="display:none;">
+<h3>3️⃣ Protagonista di "Uno, nessuno e centomila"?</h3>
+<input id="r3">
+<br>
+<button onclick="check3()">Invia</button>
+<p id="m3"></p>
+<p id="h3" class="hint"></p>
+</div>
+
+<div class="box" id="livello4" style="display:none;">
+<h3>4️⃣ Raccolta teatrale?</h3>
+<input id="r4">
+<br>
+<button onclick="check4()">Invia</button>
+<p id="m4"></p>
+<p id="h4" class="hint"></p>
+</div>
+
+<div class="box" id="livello5" style="display:none;">
+<h3>5️⃣ Le persone mostrano una ______</h3>
+<input id="r5">
+<br>
+<button onclick="check5()">Invia</button>
+<p id="m5"></p>
+<p id="h5" class="hint"></p>
+</div>
+
+<div class="box" id="livello6" style="display:none;">
+<h3>6️⃣ Cosa sente Belluca?</h3>
+<input id="r6">
+<br>
+<button onclick="check6()">Invia</button>
+<p id="m6"></p>
+<p id="h6" class="hint"></p>
+</div>
+
+<div class="box" id="fine" style="display:none;">
+<h2>🎉 Pirandello sbloccato!</h2>
+<p>Hai completato la missione.</p>
+</div>
+
+<script>
+
+// contatori tentativi
+let t1=0, t2=0, t3=0, t4=0, t5=0, t6=0;
+
+// LIVELLO 1
+function check1(){
+  let r = document.getElementById("r1").value.toLowerCase();
+  t1++;
+
+  if(r.includes("agrigento") || r.includes("girgenti")){
+    document.getElementById("m1").innerHTML="✅ Corretto!";
+    document.getElementById("livello2").style.display="block";
+  } else {
+    document.getElementById("m1").innerHTML="❌ Riprova";
+    if(t1>=2){
+      document.getElementById("h1").innerHTML="💡 È una città della Sicilia";
+    }
+  }
+}
+
+// LIVELLO 2
+function check2(){
+  let r = document.getElementById("r2").value.toLowerCase();
+  t2++;
+
+  if(r.includes("novelle") && r.includes("anno")){
+    document.getElementById("m2").innerHTML="✅ Corretto!";
+    document.getElementById("livello3").style.display="block";
+  } else {
+    document.getElementById("m2").innerHTML="❌ Riprova";
+    if(t2>=2){
+      document.getElementById("h2").innerHTML="💡 Contiene le parole 'novelle' e 'anno'";
+    }
+  }
+}
+
+// LIVELLO 3
+function check3(){
+  let r = document.getElementById("r3").value.toLowerCase();
+  t3++;
+
+  if(r.includes("vitangelo") || r.includes("moscarda")){
+    document.getElementById("m3").innerHTML="✅ Corretto!";
+    document.getElementById("livello4").style.display="block";
+  } else {
+    document.getElementById("m3").innerHTML="❌ Riprova";
+    if(t3>=2){
+      document.getElementById("h3").innerHTML="💡 Nome + cognome: Moscarda";
+    }
+  }
+}
+
+// LIVELLO 4
+function check4(){
+  let r = document.getElementById("r4").value.toLowerCase();
+  t4++;
+
+  if(r.includes("maschere nude")){
+    document.getElementById("m4").innerHTML="✅ Corretto!";
+    document.getElementById("livello5").style.display="block";
+  } else {
+    document.getElementById("m4").innerHTML="❌ Riprova";
+    if(t4>=2){
+      document.getElementById("h4").innerHTML="💡 Due parole: maschere...";
+    }
+  }
+}
+
+// LIVELLO 5
+function check5(){
+  let r = document.getElementById("r5").value.toLowerCase();
+  t5++;
+
+  if(r.includes("maschera")){
+    document.getElementById("m5").innerHTML="✅ Corretto!";
+    document.getElementById("livello6").style.display="block";
+  } else {
+    document.getElementById("m5").innerHTML="❌ Riprova";
+    if(t5>=2){
+      document.getElementById("h5").innerHTML="💡 Nasconde la vera identità";
+    }
+  }
+}
+
+// LIVELLO 6
+function check6(){
+  let r = document.getElementById("r6").value.toLowerCase();
+  t6++;
+
+  if(r.includes("treno") || r.includes("fischio")){
+    document.getElementById("m6").innerHTML="✅ Corretto!";
+    document.getElementById("fine").style.display="block";
+  } else {
+    document.getElementById("m6").innerHTML="❌ Riprova";
+    if(t6>=2){
+      document.getElementById("h6").innerHTML="💡 È un suono...";
+    }
+  }
+}
+
+</script>
+
+</body>
+</html>
